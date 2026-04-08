@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16
+    container_name: patient_db
+    environment:
+      POSTGRES_USER: patient_user
+      POSTGRES_PASSWORD: patient_pass
+      POSTGRES_DB: patient_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql/init:/docker-entrypoint-initdb.d
+      - ./sql/transform:/transform
+
+  spark:
+    image: spark:python3
+    container_name: patient_spark
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: /opt/spark/bin/spark-submit --jars /app/drivers/postgresql-42.7.1.jar /app/ingest.py
