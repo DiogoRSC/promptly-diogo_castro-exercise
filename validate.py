@@ -16,13 +16,11 @@ spark = SparkSession.builder \
 # Count from raw_patient
 raw_count = spark.read.format("jdbc") \
     .options(**jdbc_options) \
-    .option("dbtable", "raw_patient") \
     .load().count()
 
 # Count from fhir_patient
 fhir_count = spark.read.format("jdbc") \
     .options(**jdbc_options) \
-    .option("dbtable", "fhir_patient") \
     .load().count()
 
 # Compare counts from raw and fhir table

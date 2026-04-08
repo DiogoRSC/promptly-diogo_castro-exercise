@@ -24,9 +24,9 @@ promptly-diogo_castro-exercise/
 │   └── transform/
 │       └── 03_transform.sql      # transforms raw_patient into fhir_patient
 ├── docker-compose.yml
-├── ingest.py                     # Python scriot for ingesting the data
+├── ingest.py                     # Python script for ingesting the data
 ├── Readme.md
-└── validate-py                   # Python script for validating counts
+└── validate.py                   # Python script for validating counts
 
 ```
 
@@ -76,7 +76,7 @@ docker compose run spark
 ```
 
 This reads `data/patient_data.csv` and loads it into the `raw_patient` table.
-There was a transformation changing on blood_type column changing Unknow values to NULL using PySpark.
+There was a data quality fix on the `blood_type` column, mapping `Unknown` values to `NULL` using PySpark. Additionally, a explicit schema was defined using `StructType` to ensure `zip_code` is read as a string and preserves leading zeros (e.g. `02108`), avoiding incorrect type inference.
 
 ### 5. Run the transformation
 
